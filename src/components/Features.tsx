@@ -1,36 +1,49 @@
 import { motion } from "motion/react";
-import { Type, Zap, Eye, Cloud, Palette, Lock } from "lucide-react";
+import {
+  Lightbulb,
+  Zap,
+  Calendar,
+  BarChart,
+  Repeat,
+  Shield,
+} from "lucide-react";
 
 const features = [
   {
-    icon: Type,
-    title: "Rich Text Formatting",
-    description: "Beautiful typography with all the formatting options you need—headers, lists, quotes, and more.",
+    icon: Lightbulb,
+    title: "Smart suggestions",
+    description:
+      "AI suggests task descriptions, acceptance criteria, and next actions to reduce planning time.",
   },
   {
     icon: Zap,
-    title: "Lightning Fast",
-    description: "Instant response time. No lag, no delay. Your thoughts flow directly onto the page.",
+    title: "Auto-prioritization",
+    description:
+      "Automatically rank and surface high-impact issues using historical data and team signals.",
   },
   {
-    icon: Eye,
-    title: "Focus Mode",
-    description: "Eliminate all distractions. Just you, your words, and a clean white canvas.",
+    icon: Calendar,
+    title: "Sprint planning",
+    description:
+      "Create balanced sprints with AI-assisted estimates and capacity planning.",
   },
   {
-    icon: Cloud,
-    title: "Auto-Save",
-    description: "Never lose your work. Everything is automatically saved as you write.",
+    icon: BarChart,
+    title: "Insights & analytics",
+    description:
+      "Get actionable analytics on velocity, bottlenecks, and delivery risk powered by ML.",
   },
   {
-    icon: Palette,
-    title: "Minimal Design",
-    description: "A pure white interface that puts your content first. Clean, simple, elegant.",
+    icon: Repeat,
+    title: "Automation",
+    description:
+      "Automate repetitive workflows: transitions, labeling, and notifications with simple rules or AI-driven triggers.",
   },
   {
-    icon: Lock,
-    title: "Privacy First",
-    description: "Your words are yours alone. Private by default, secure by design.",
+    icon: Shield,
+    title: "Enterprise-grade security",
+    description:
+      "Role-based access, audit logs, and data controls keep your project secure and compliant.",
   },
 ];
 
@@ -46,7 +59,7 @@ export function Features() {
           className="text-4xl mb-4"
           style={{ fontWeight: 600 }}
         >
-          Everything you need, nothing you don't
+          AI-powered project management
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -55,7 +68,8 @@ export function Features() {
           viewport={{ once: true }}
           className="text-lg text-muted-foreground max-w-2xl mx-auto"
         >
-          Powerful features wrapped in a minimalist interface
+          From planning to delivery — features that help teams ship reliably and
+          faster.
         </motion.p>
       </div>
 
@@ -65,7 +79,7 @@ export function Features() {
             key={feature.title}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
+            transition={{ duration: 0.5, delay: index * 0.08 }}
             viewport={{ once: true }}
             className="group p-6 rounded-xl border border-border bg-card hover:shadow-lg hover:border-primary/20 transition-all duration-300"
           >
@@ -75,9 +89,7 @@ export function Features() {
             <h3 className="mb-2" style={{ fontWeight: 600 }}>
               {feature.title}
             </h3>
-            <p className="text-muted-foreground">
-              {feature.description}
-            </p>
+            <p className="text-muted-foreground">{feature.description}</p>
           </motion.div>
         ))}
       </div>
@@ -92,13 +104,14 @@ export function Features() {
       >
         <div className="inline-flex flex-col items-center gap-6 p-12 rounded-2xl bg-gradient-to-b from-muted/50 to-background border border-border">
           <h3 className="text-3xl" style={{ fontWeight: 600 }}>
-            Ready to start writing?
+            Ready to run your next sprint?
           </h3>
           <p className="text-muted-foreground max-w-md">
-            Join thousands of writers who have rediscovered the joy of distraction-free writing.
+            Try the AI assistant to auto-create tasks, estimates, and a
+            prioritized backlog in seconds.
           </p>
           <button className="px-8 py-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors">
-            Get Started Free
+            Try AI Assistant
           </button>
         </div>
       </motion.div>

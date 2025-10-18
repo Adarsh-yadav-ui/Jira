@@ -2,7 +2,7 @@
 
 import { Button } from "./ui/button";
 import { motion } from "motion/react";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Cpu, Users } from "lucide-react";
 
 export function Hero() {
   return (
@@ -28,7 +28,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/50 border border-border mb-8"
           >
             <Sparkles className="w-4 h-4" />
-            <span className="text-sm">Distraction-free writing</span>
+            <span className="text-sm">AI-assisted Kanban for teams</span>
           </motion.div>
 
           {/* Main heading */}
@@ -39,10 +39,10 @@ export function Hero() {
             className="text-5xl sm:text-6xl lg:text-7xl tracking-tight mb-6"
             style={{ fontWeight: 600, lineHeight: 1.1 }}
           >
-            Write without
+            Ship faster with
             <br />
             <span className="bg-gradient-to-r from-foreground via-foreground/80 to-foreground/60 bg-clip-text text-transparent">
-              distractions
+              Smart Kanban & AI
             </span>
           </motion.h1>
 
@@ -54,8 +54,9 @@ export function Hero() {
             className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10"
             style={{ lineHeight: 1.6 }}
           >
-            A minimalist rich text editor designed for writers who value clarity
-            and focus. Pure white canvas. Powerful formatting. Zero clutter.
+            Plan, prioritize , and deliver work with an AI-powered Kanban board
+            that suggests actions, automates routine tasks, and helps teams
+            focus on what matters.
           </motion.p>
 
           {/* CTA buttons */}
@@ -66,10 +67,10 @@ export function Hero() {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <Button size="lg" className="px-8 h-12">
-              Start Writing
+              Create Project
             </Button>
             <Button size="lg" variant="outline" className="px-8 h-12">
-              View Demo
+              See AI Demo
             </Button>
           </motion.div>
 
@@ -78,9 +79,10 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.4 }}
-            className="mt-12 text-sm text-muted-foreground"
+            className="mt-12 text-sm text-muted-foreground flex items-center justify-center gap-3"
           >
-            Trusted by over 50,000 writers and ui designer worldwide
+            <Users className="w-4 h-4" />
+            <span>Trusted by product teams at startups and enterprises</span>
           </motion.div>
         </div>
       </div>
