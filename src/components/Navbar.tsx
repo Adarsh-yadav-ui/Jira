@@ -49,10 +49,7 @@ export const Navbar = () => {
 
           <div className="flex items-center">
             <Button>
-              <Link href="/dashboard">
-                Dashboard
-                <ArrowRight className="ml-2 hover:ml-4 transition-transform duration-300" />
-              </Link>
+              Sign-Up
             </Button>
           </div>
         </div>
