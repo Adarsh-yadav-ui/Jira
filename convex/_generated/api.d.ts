@@ -8,14 +8,16 @@
  * @module
  */
 
-import type * as http from "../http.js";
-import type * as users from "../users.js";
-
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
+import type * as http from "../http.js";
+import type * as issues from "../issues.js";
+import type * as tasks from "../tasks.js";
+import type * as users from "../users.js";
+import type * as workspace from "../workspace.js";
 
 /**
  * A utility for referencing Convex functions in your app's API.
@@ -27,17 +29,16 @@ import type {
  */
 declare const fullApi: ApiFromModules<{
   http: typeof http;
+  issues: typeof issues;
+  tasks: typeof tasks;
   users: typeof users;
+  workspace: typeof workspace;
 }>;
-declare const fullApiWithMounts: typeof fullApi;
-
 export declare const api: FilterApi<
-  typeof fullApiWithMounts,
+  typeof fullApi,
   FunctionReference<any, "public">
 >;
 export declare const internal: FilterApi<
-  typeof fullApiWithMounts,
+  typeof fullApi,
   FunctionReference<any, "internal">
 >;
-
-export declare const components: {};

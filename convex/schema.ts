@@ -14,6 +14,29 @@ export default defineSchema({
     updatedAt: v.number(),
   })
     .index("byClerkUserId", ["clerkUserId"])
-    .index("byEmail", ["email"])
-    .index("byUsername", ["username"]),
+    .index("byEmail", ["email"]),
+
+  workspace: defineTable({
+    name: v.string(),
+    description: v.optional(v.string()),
+    ownerId: v.id("users"),
+    tasks: v.optional(v.array(v.id("tasks"))),
+  }),
+
+  tasks: defineTable({
+    title: v.string(),
+    description: v.optional(v.string()),
+    completed: v.boolean(),
+    ownerId: v.id("users"),
+    status: v.string(),
+    priority: v.string(),
+    dueDate: v.optional(v.number()),
+    workspaceId: v.id("workspace"),
+  }),
+
+  issues: defineTable({
+    title: v.string(),
+    description: v.optional(v.string()),
+    taskId: v.id("tasks"),
+  }),
 });

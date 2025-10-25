@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "./ui/button";
+import { Button } from "../../../components/ui/button";
 import { motion } from "motion/react";
 import { Sparkles, Cpu, Users } from "lucide-react";
 
