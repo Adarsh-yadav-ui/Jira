@@ -3,34 +3,21 @@
 import Image from "next/image";
 import React from "react";
 import Link from "next/link";
-import { Button } from "./ui/button";
+import { Button } from "../../../components/ui/button";
 
-import { Authenticated, Unauthenticated, useQuery } from "convex/react";
+import { Authenticated, Unauthenticated } from "convex/react";
 import { SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
-import UserStored from "./UserStored";
-import { ModeToggle } from "./mode-toggle";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import { ScrollArea } from "./ui/scroll-area";
-import { api } from "../../convex/_generated/api";
-import { Menu } from "lucide-react";
+import UserStored from "../../../components/UserStored";
+import { ModeToggle } from "../../../components/mode-toggle";
 
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/features", label: "Features" },
   { href: "/pricing", label: "Pricing" },
   { href: "/contact", label: "Contact" },
-  { href: "/dashboard", label: "Dashboard" },
 ];
 
 export const Navbar = () => {
-  const user = useQuery(api.users.current);
   return (
     <header className="sticky top-5 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-200 dark:bg-gray-900/80 dark:border-gray-800 border rounded-4xl min-w-[calc(100%-2rem)] mx-4 shadow-xl">
       <nav className="h-16 flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,7 +38,7 @@ export const Navbar = () => {
           />
         </Link>
 
-        <div className="hidden lg:flex mx-auto mr-3 space-x-5">
+        <div className="hidden md:flex mx-auto mr-3 space-x-5">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -67,9 +54,7 @@ export const Navbar = () => {
           <div className="flex items-center">
             <Authenticated>
               <UserStored />
-              <div className="lg:flex hidden">
-                <UserButton />
-              </div>
+              <UserButton />
             </Authenticated>
             <Unauthenticated>
               <Button asChild className="mx-2">
@@ -81,42 +66,6 @@ export const Navbar = () => {
             </Unauthenticated>
             <ModeToggle className="ml-2" />
           </div>
-        <div className="flex lg:hidden mx-auto not-lg:mr-3">
-          <Sheet>
-            <SheetTrigger>
-              <Menu size={20} />
-            </SheetTrigger>
-            <SheetContent>
-              <SheetHeader>
-                <SheetTitle>Menu</SheetTitle>
-                <SheetDescription>
-                  Hi {user?.firstName},
-                  <br />
-                  Here you can navigate to different sections of the site.
-                </SheetDescription>
-              </SheetHeader>
-              <ScrollArea className="flex flex-col overflow-y-auto h-full pb-2">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="w-full text-left p-4 hover:bg-black hover:text-white flex items-center text-base font-medium"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-                <div className="flex flex-row flex-wrap bg-black/20 p-3">
-                  <UserButton />
-                  <p className="font-medium ml-2">{user?.firstName}</p>
-
-                  <p className="text-muted-foreground text-xs mx-auto mr-2 mt-1">
-                    {user?.email}
-                  </p>
-                </div>
-              </ScrollArea>
-            </SheetContent>
-          </Sheet>
-        </div>
         </div>
       </nav>
     </header>

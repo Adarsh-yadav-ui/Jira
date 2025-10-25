@@ -1,17 +1,13 @@
 "use client";
-import { Hero } from "@/components/Hero";
-import { Features } from "@/components/Features";
-// import { EditorPreview } from "@/components/EditorPreview";
-// import { CanvasPreview } from "@/components/CanvasPreview";
-import { Navbar } from "@/components/Navbar";
+import { Hero } from "./_components/Hero";
+import { Features } from "./_components/Features";
+import { Navbar } from "./_components/Navbar";
 
 export default function App() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <Hero />
-      {/* <EditorPreview />
-      <CanvasPreview /> */}
       <Features />
     </div>
   );
