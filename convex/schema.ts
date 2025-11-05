@@ -16,10 +16,17 @@ export default defineSchema({
     .index("byClerkUserId", ["clerkUserId"])
     .index("byEmail", ["email"]),
 
-  workspace: defineTable({
+  workspaces: defineTable({
     name: v.string(),
     description: v.optional(v.string()),
     ownerId: v.id("users"),
+    projects: v.optional(v.array(v.id("projects"))),
+  }),
+  projects: defineTable({
+    name: v.string(),
+    description: v.optional(v.string()),
+    ownerId: v.id("users"),
+    workspaceId: v.optional(v.id("workspaces")), // Add this field
     tasks: v.optional(v.array(v.id("tasks"))),
   }),
 
@@ -31,7 +38,10 @@ export default defineSchema({
     status: v.string(),
     priority: v.string(),
     dueDate: v.optional(v.number()),
-    workspaceId: v.id("workspace"),
+    workspaceId: v.id("workspaces"),
+    projectId: v.id("projects"),
+    label: v.optional(v.string()),
+    tags: v.optional(v.array(v.string())),
   }),
 
   issues: defineTable({
