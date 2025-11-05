@@ -1,27 +1,43 @@
-import { mutation, query } from "./_generated/server";
-import { v } from "convex/values";
 
-// Mutations
+import { v } from "convex/values";
+import { mutation, query } from "./_generated/server";
+import { getCurrentUserOrThrow } from "./users";
+
 export const createTask = mutation({
   args: {
     title: v.string(),
     description: v.optional(v.string()),
-    ownerId: v.id("users"),
-    workspaceId: v.id("workspace"),
+    completed: v.boolean(),
     status: v.string(),
     priority: v.string(),
     dueDate: v.optional(v.number()),
+    workspaceId: v.id("workspaces"),
+    projectId: v.id("projects"),
+    label: v.optional(v.string()),
+    tags: v.optional(v.array(v.string())),
   },
-  async handler(ctx, args) {
+  handler: async (ctx, args) => {
+    const user = await getCurrentUserOrThrow(ctx);
+    const project = await ctx.db.get(args.projectId);
+
+    if (!project) {
+      throw new Error("Project not found");
+    }
+
+    if (project.ownerId !== user._id) {
+      throw new Error("You are not the owner of this project");
+    }
+
     const task = await ctx.db.insert("tasks", {
       ...args,
-      completed: false,
+      ownerId: user._id,
+      projectId: args.projectId,
     });
 
-    // Add task to workspace
-    await ctx.db
-      .query("workspace")
-      .filter((q) => q.eq(q.field("_id"), args.workspaceId));
+    await ctx.db.patch(args.projectId, {
+      tasks: [...(project.tasks || []), task],
+    });
+
     return task;
   },
 });
@@ -31,98 +47,67 @@ export const updateTask = mutation({
     id: v.id("tasks"),
     title: v.optional(v.string()),
     description: v.optional(v.string()),
+    completed: v.optional(v.boolean()),
     status: v.optional(v.string()),
     priority: v.optional(v.string()),
     dueDate: v.optional(v.number()),
-    completed: v.optional(v.boolean()),
+    label: v.optional(v.string()),
+    tags: v.optional(v.array(v.string())),
   },
-  async handler(ctx, args) {
+  handler: async (ctx, args) => {
+    const user = await getCurrentUserOrThrow(ctx);
     const { id, ...rest } = args;
-    const task = await ctx.db.patch(id, rest);
-    return task;
+    const task = await ctx.db.get(id);
+
+    if (!task) {
+      throw new Error("Task not found");
+    }
+
+    if (task.ownerId !== user._id) {
+      throw new Error("You are not the owner of this task");
+    }
+
+    return await ctx.db.patch(id, rest);
   },
 });
 
 export const deleteTask = mutation({
   args: {
     id: v.id("tasks"),
-    workspaceId: v.id("workspace"),
   },
-  async handler(ctx, args) {
-    // Remove task from workspace
-    const workspace = await ctx.db.get(args.workspaceId);
-    if (workspace && workspace.tasks) {
-      await ctx.db.patch(args.workspaceId, {
-        tasks: workspace.tasks.filter((taskId) => taskId !== args.id),
-      });
+  handler: async (ctx, args) => {
+    const user = await getCurrentUserOrThrow(ctx);
+    const task = await ctx.db.get(args.id);
+
+    if (!task) {
+      throw new Error("Task not found");
     }
 
-    // Delete all issues associated with this task
-    await ctx.db
-      .query("issues")
-      .filter((q) => q.eq(q.field("taskId"), args.id))
-      .collect()
-      .then((issues) => {
-        issues.forEach((issue) => ctx.db.delete(issue._id));
-      });
+    if (task.ownerId !== user._id) {
+      throw new Error("You are not the owner of this task");
+    }
 
-    // Delete the task
-    await ctx.db.delete(args.id);
+    return await ctx.db.delete(args.id);
   },
 });
 
-// Queries
-export const getTask = query({
+export const getTasksForProject = query({
+  args: {
+    projectId: v.id("projects"),
+  },
+  handler: async (ctx, args) => {
+    return await ctx.db
+      .query("tasks")
+      .filter((q) => q.eq(q.field("projectId"), args.projectId))
+      .collect();
+  },
+});
+
+export const getTaskById = query({
   args: {
     id: v.id("tasks"),
   },
-  async handler(ctx, args) {
-    const task = await ctx.db.get(args.id);
-    return task;
-  },
-});
-
-export const getWorkspaceTasks = query({
-  args: {
-    workspaceId: v.id("workspace"),
-  },
-  async handler(ctx, args) {
-    const tasks = await ctx.db
-      .query("tasks")
-      .filter((q) => q.eq(q.field("workspaceId"), args.workspaceId))
-      .collect();
-    return tasks;
-  },
-});
-
-export const getUserTasks = query({
-  args: {
-    ownerId: v.id("users"),
-  },
-  async handler(ctx, args) {
-    const tasks = await ctx.db
-      .query("tasks")
-      .filter((q) => q.eq(q.field("ownerId"), args.ownerId))
-      .collect();
-    return tasks;
-  },
-});
-
-export const getTasksByStatus = query({
-  args: {
-    workspaceId: v.id("workspace"),
-    status: v.string(),
-  },
-  async handler(ctx, args) {
-    const tasks = await ctx.db
-      .query("tasks")
-      .filter((q) =>
-        q.and(
-          q.eq(q.field("workspaceId"), args.workspaceId),
-          q.eq(q.field("status"), args.status)
-        )
-      )
-      .collect();
-    return tasks;
+  handler: async (ctx, args) => {
+    return await ctx.db.get(args.id);
   },
 });
